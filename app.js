@@ -1581,6 +1581,70 @@
         openSubjectLauncher("Mathematics");
       });
     }
+
+    // Login & Auth Interactions
+    initAuth();
+  }
+
+  function initAuth() {
+    const loginForm = document.getElementById("login-form");
+    const emailInput = document.getElementById("login-email");
+    const passwordInput = document.getElementById("login-password");
+    const togglePasswordBtn = document.getElementById("toggle-password-btn");
+    const eyeIconSvg = document.getElementById("eye-icon-svg");
+    const googleBtn = document.getElementById("login-google-btn");
+    const forgotLink = document.getElementById("forgot-password-link");
+    const logoutBtn = document.getElementById("logout-btn");
+
+    const completeLogin = (studentEmail) => {
+      document.body.classList.add("logged-in");
+      switchView("home");
+      const displayName = studentEmail && studentEmail.includes("@")
+        ? studentEmail.split("@")[0]
+        : "Scholar";
+      showToast(`Welcome back, ${displayName}!`, "🎓");
+    };
+
+    if (togglePasswordBtn && passwordInput) {
+      togglePasswordBtn.addEventListener("click", () => {
+        const isPassword = passwordInput.type === "password";
+        passwordInput.type = isPassword ? "text" : "password";
+        if (eyeIconSvg) {
+          eyeIconSvg.innerHTML = isPassword
+            ? `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>`
+            : `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>`;
+        }
+      });
+    }
+
+    if (loginForm) {
+      loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = emailInput ? emailInput.value.trim() : "";
+        completeLogin(email);
+      });
+    }
+
+    if (googleBtn) {
+      googleBtn.addEventListener("click", () => {
+        completeLogin("student@school.edu");
+      });
+    }
+
+    if (forgotLink) {
+      forgotLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        showToast("Please contact your school IT administrator to reset your password.", "🔑");
+      });
+    }
+
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", () => {
+        document.body.classList.remove("logged-in");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        showToast("Signed out successfully", "👋");
+      });
+    }
   }
 
   // ==========================================================================

@@ -21,6 +21,293 @@
 <body>
 
   <!-- ====================================================================
+       LOGIN / WELCOME LANDING VIEW (MATCHING REFERENCE PHOTO)
+       ==================================================================== -->
+  <section id="login-view" class="login-page" aria-label="PrepQuiz Sign In">
+    <!-- Decorative Background Layers -->
+    <div class="login-bg-decor" aria-hidden="true">
+      <!-- Top-Left Deep Royal Blue Wave -->
+      <svg class="login-wave-top-left" viewBox="0 0 360 220" preserveAspectRatio="none">
+        <path d="M0,0 L360,0 C250,15 160,65 110,125 C65,180 25,205 0,220 Z" fill="url(#blueWaveGrad1)" />
+        <path d="M0,0 L260,0 C175,20 110,70 65,130 C35,170 15,195 0,210 Z" fill="#0645a3" opacity="0.35" />
+        <defs>
+          <linearGradient id="blueWaveGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#053b94" />
+            <stop offset="100%" stop-color="#0b66f5" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <!-- Bottom-Right Deep Royal Blue Wave -->
+      <svg class="login-wave-bottom-right" viewBox="0 0 600 180" preserveAspectRatio="none">
+        <path d="M600,180 L0,180 C180,165 340,120 460,65 C525,35 570,12 600,0 Z" fill="url(#blueWaveGrad2)" />
+        <defs>
+          <linearGradient id="blueWaveGrad2" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#0b66f5" />
+            <stop offset="100%" stop-color="#053b94" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <!-- Soft Light-Blue Bottom Hills -->
+      <svg class="login-hills-bottom" viewBox="0 0 1440 260" preserveAspectRatio="none">
+        <path d="M0,140 C240,85 480,185 760,145 C1040,105 1240,165 1440,115 L1440,260 L0,260 Z" fill="#d9e8fc" opacity="0.55" />
+        <path d="M0,185 C300,150 620,225 940,175 C1180,138 1340,185 1440,165 L1440,260 L0,260 Z" fill="#c7dcfb" opacity="0.45" />
+      </svg>
+
+      <!-- Subtle Faded School Building & Trees Silhouette -->
+      <svg class="login-school-bg" viewBox="0 0 560 300" fill="none">
+        <!-- Soft Trees -->
+        <ellipse cx="68" cy="215" rx="46" ry="52" fill="#cfe0f7" opacity="0.55" />
+        <ellipse cx="110" cy="228" rx="34" ry="40" fill="#d8e6f9" opacity="0.6" />
+        <ellipse cx="445" cy="215" rx="38" ry="46" fill="#cfe0f7" opacity="0.5" />
+        <ellipse cx="485" cy="228" rx="30" ry="36" fill="#d8e6f9" opacity="0.55" />
+        <!-- School Building -->
+        <rect x="200" y="135" width="180" height="115" rx="4" fill="#d5e4f8" opacity="0.72" />
+        <rect x="262" y="88" width="56" height="162" fill="#cbdcf6" opacity="0.78" />
+        <polygon points="256,90 290,52 324,90" fill="#bdd2f2" opacity="0.82" />
+        <!-- Clock -->
+        <circle cx="290" cy="112" r="12" fill="#eef4fd" />
+        <path d="M290 105 V112 L295 115" stroke="#9ebae6" stroke-width="2" stroke-linecap="round" />
+        <!-- Windows -->
+        <rect x="214" y="152" width="16" height="22" rx="2" fill="#eef5fe" />
+        <rect x="238" y="152" width="16" height="22" rx="2" fill="#eef5fe" />
+        <rect x="214" y="186" width="16" height="22" rx="2" fill="#eef5fe" />
+        <rect x="238" y="186" width="16" height="22" rx="2" fill="#eef5fe" />
+        <rect x="326" y="152" width="16" height="22" rx="2" fill="#eef5fe" />
+        <rect x="350" y="152" width="16" height="22" rx="2" fill="#eef5fe" />
+        <rect x="326" y="186" width="16" height="22" rx="2" fill="#eef5fe" />
+        <rect x="350" y="186" width="16" height="22" rx="2" fill="#eef5fe" />
+        <!-- Door -->
+        <path d="M277 250 V212 C277 205 303 205 303 212 V250 Z" fill="#b7cdf0" />
+        <rect x="282" y="150" width="16" height="24" rx="2" fill="#eef5fe" />
+      </svg>
+    </div>
+
+    <!-- Top Brand Header Bar -->
+    <header class="login-topbar">
+      <div class="login-topbar-inner">
+        <div class="login-brand">
+          <svg class="login-brand-cap" width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M20 6L3 14.5L20 23L37 14.5L20 6Z" fill="#0f2544" />
+            <path d="M9 18.5V26.5C9 26.5 13.5 31 20 31C26.5 31 31 26.5 31 26.5V18.5L20 24.2L9 18.5Z" fill="#173866" />
+            <path d="M34 16V26" stroke="#0f2544" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="34" cy="27.5" r="2" fill="#0b66f5" />
+          </svg>
+          <span class="login-brand-text"><span class="brand-prep">Prep</span><span class="brand-quiz">Quiz</span></span>
+        </div>
+        <div class="login-tagline">Student Learning &bull; Better Results</div>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Content Container -->
+    <div class="login-container">
+      <!-- Left Hero & Illustration Column -->
+      <div class="login-hero-col">
+        <div class="login-hero-text">
+          <h1 class="login-welcome-title">
+            <span class="welcome-line">Welcome to</span>
+            <span class="brand-line"><span class="brand-prep">Prep</span><span class="brand-quiz">Quiz</span></span>
+          </h1>
+          <p class="login-welcome-sub">
+            Sign in using your school account to access quizzes and track your progress.
+          </p>
+
+          <ul class="login-features-list">
+            <li>
+              <span class="login-feature-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span>Take Quizzes</span>
+            </li>
+            <li>
+              <span class="login-feature-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
+                  <rect x="4" y="13" width="3.5" height="7" rx="1"></rect>
+                  <rect x="10.25" y="9" width="3.5" height="11" rx="1"></rect>
+                  <rect x="16.5" y="5" width="3.5" height="15" rx="1"></rect>
+                </svg>
+              </span>
+              <span>Track Progress</span>
+            </li>
+            <li>
+              <span class="login-feature-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                  <path d="M4 22h16"></path>
+                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                </svg>
+              </span>
+              <span>Achieve More</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Foreground Study Illustration (Books, Laptop with Cap, Pencil Cup) -->
+        <div class="login-hero-illustration" aria-hidden="true">
+          <svg viewBox="0 0 420 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Ground Shadow -->
+            <ellipse cx="215" cy="170" rx="190" ry="11" fill="#b4cdf2" opacity="0.45" />
+
+            <!-- Stack of Books (Left) -->
+            <!-- Bottom White/Navy Book -->
+            <g>
+              <path d="M18 145 L108 135 L134 150 L44 162 Z" fill="#1b345c" />
+              <path d="M18 145 L44 162 L44 172 L18 155 Z" fill="#132544" />
+              <path d="M44 162 L134 150 L134 160 L44 172 Z" fill="#e8effa" />
+              <path d="M46 165 L131 154" stroke="#c3d4ee" stroke-width="1.5" />
+            </g>
+            <!-- Middle Golden-Yellow Book -->
+            <g>
+              <path d="M24 130 L106 122 L128 136 L46 146 Z" fill="#f7c143" />
+              <path d="M24 130 L46 146 L46 156 L24 140 Z" fill="#de9f1d" />
+              <path d="M46 146 L128 136 L128 145 L46 156 Z" fill="#fff7e2" />
+              <path d="M48 149 L125 140" stroke="#f0dba2" stroke-width="1.5" />
+            </g>
+            <!-- Top Blue Book -->
+            <g>
+              <path d="M42 118 L108 112 L124 123 L58 130 Z" fill="#2e75f0" />
+              <path d="M42 118 L58 130 L58 137 L42 125 Z" fill="#1956c7" />
+              <path d="M58 130 L124 123 L124 130 L58 137 Z" fill="#edf4ff" />
+            </g>
+
+            <!-- Open Laptop (Center) -->
+            <g>
+              <!-- Laptop Lid -->
+              <path d="M126 52 C126 48 129 45 133 45 L252 57 C256 57.5 259 61 259 65 L254 148 L136 138 Z" fill="#1d3257" />
+              <path d="M130 50 L252 62 L248 143 L140 134 Z" fill="#26406d" />
+              <!-- Graduation Cap Emblem on Laptop Lid -->
+              <g transform="translate(173, 76) rotate(4)">
+                <path d="M22 4L2 13L22 22L42 13L22 4Z" fill="#6384b8" />
+                <path d="M10 17.5V25C10 25 15 29.5 22 29.5C29 29.5 34 25 34 25V17.5L22 23L10 17.5Z" fill="#5273a8" />
+                <path d="M38 15V25" stroke="#6384b8" stroke-width="2" stroke-linecap="round" />
+              </g>
+              <!-- Laptop Base / Keyboard Deck -->
+              <path d="M136 138 L254 148 L338 159 L208 168 Z" fill="#2f4a7c" />
+              <path d="M208 168 L338 159 L338 165 L208 174 Z" fill="#182b4d" />
+              <path d="M136 138 L208 168 L208 174 L136 144 Z" fill="#223861" />
+            </g>
+
+            <!-- White Cup with Pens (Right) -->
+            <g>
+              <!-- Pens -->
+              <rect x="332" y="96" width="6" height="36" rx="2" transform="rotate(-12 332 96)" fill="#1d3b6e" />
+              <polygon points="331,96 334,88 338,95" fill="#f7c143" />
+              <rect x="344" y="92" width="6.5" height="40" rx="2" fill="#0b66f5" />
+              <rect x="345" y="88" width="4.5" height="6" rx="1" fill="#6aa5ff" />
+              <rect x="356" y="98" width="6" height="35" rx="2" transform="rotate(14 356 98)" fill="#f5b727" />
+              <!-- Cup Body -->
+              <path d="M327 122 L367 122 L362 162 C361.5 166 357 168 347 168 C337 168 332.5 166 332 162 Z" fill="#ffffff" />
+              <path d="M327 122 L367 122 L366 128 L328 128 Z" fill="#e5eefb" />
+              <ellipse cx="347" cy="122" rx="20" ry="4" fill="#d7e6fa" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Right Log In Card Column -->
+      <div class="login-card-col">
+        <div class="login-card">
+          <!-- Graduation Cap with Gold Tassel -->
+          <div class="login-card-cap" aria-hidden="true">
+            <svg width="64" height="52" viewBox="0 0 64 52" fill="none">
+              <path d="M32 6L4 19L32 32L60 19L32 6Z" fill="#0f2544" />
+              <path d="M14 25V36C14 36 21 43 32 43C43 43 50 36 50 36V25L32 33.5L14 25Z" fill="#173763" />
+              <!-- Gold Tassel -->
+              <path d="M52 22.5V39" stroke="#f5b727" stroke-width="3" stroke-linecap="round" />
+              <circle cx="52" cy="40.5" r="3" fill="#f5b727" />
+              <path d="M49.5 42L54.5 42L53.5 47H50.5L49.5 42Z" fill="#f5b727" />
+            </svg>
+          </div>
+
+          <h2 class="login-card-title">Log In</h2>
+          <p class="login-card-subtitle">Use your school account to continue</p>
+
+          <form id="login-form" class="login-form" novalidate>
+            <!-- School Email Input -->
+            <div class="login-input-group">
+              <span class="login-input-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+                </svg>
+              </span>
+              <input type="email" id="login-email" class="login-input" placeholder="School Email" autocomplete="email" required>
+            </div>
+
+            <!-- Password Input -->
+            <div class="login-input-group">
+              <span class="login-input-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
+                </svg>
+              </span>
+              <input type="password" id="login-password" class="login-input" placeholder="Password" autocomplete="current-password" required>
+              <button type="button" id="toggle-password-btn" class="login-eye-btn" aria-label="Show or hide password">
+                <svg id="eye-icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                  <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Remember me & Forgot password -->
+            <div class="login-options-row">
+              <label class="login-remember-label">
+                <input type="checkbox" id="login-remember" checked>
+                <span class="login-checkbox-box" aria-hidden="true">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                <span>Remember me</span>
+              </label>
+              <a href="#" id="forgot-password-link" class="login-forgot-link">Forgot password?</a>
+            </div>
+
+            <!-- Primary Log In CTA -->
+            <button type="submit" id="login-submit-btn" class="login-submit-btn">
+              <span>Log In</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </form>
+
+          <!-- Divider -->
+          <div class="login-divider">
+            <span>or</span>
+          </div>
+
+          <!-- Sign in with Google -->
+          <button type="button" id="login-google-btn" class="login-google-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z" />
+              <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.08.73-2.47 1.16-4.22 1.16-3.24 0-5.99-2.19-6.97-5.13H1.03v3.14C3.04 21.14 7.21 24 12 24z" />
+              <path fill="#FBBC05" d="M5.03 14.02c-.25-.73-.39-1.52-.39-2.33s.14-1.6.39-2.33V6.22H1.03C.37 7.53 0 9.01 0 10.69s.37 3.16 1.03 4.47l4-1.14z" transform="translate(0 1.3)" />
+              <path fill="#EA4335" d="M12 4.75c1.8 0 3.41.62 4.68 1.83l3.51-3.51C18.07 1.19 15.3 0 12 0 7.21 0 3.04 2.86 1.03 7.02l4 3.11C6.01 6.94 8.76 4.75 12 4.75z" />
+            </svg>
+            <span>Sign in with Google</span>
+          </button>
+
+          <!-- Footer Notice -->
+          <div class="login-card-footer">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
+            </svg>
+            <span>Authorized students only</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
        MAIN APPLICATION SHELL
        ==================================================================== -->
   <main class="dashboard-shell">
@@ -79,6 +366,10 @@
           <!-- Audio Sound FX Toggle -->
           <button id="sound-toggle-btn" class="icon-toggle-btn" title="Toggle Sound FX" aria-label="Toggle Sound FX">
             🔊
+          </button>
+          <!-- Sign Out Button -->
+          <button id="logout-btn" class="icon-toggle-btn" title="Sign Out" aria-label="Sign Out">
+            🚪
           </button>
         </div>
       </header>
