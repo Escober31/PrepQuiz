@@ -750,16 +750,172 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function updateInsightsUI() {
+  let insightsClockInterval = null;
+
+  function updateInsightsClock() {
+    const now = new Date();
     if (dom.insightsDateDisplay) {
-      const now = new Date();
       const options = { weekday: "short", day: "numeric", month: "short" };
       dom.insightsDateDisplay.textContent = now.toLocaleDateString("en-US", options);
+    }
+    const timeEl = document.getElementById("insights-time-display");
+    if (timeEl) {
+      timeEl.textContent = now.toLocaleTimeString("en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+    }
+  }
+
+  function renderInsightsStudentProfiles(subjectFilter = "all") {
+    const grid = document.getElementById("insights-student-profiles-grid");
+    if (!grid) return;
+
+    const userPoints = Gamification.state.totalPoints;
+    const userStreak = Gamification.state.dailyStreak;
+    const userHours = (24.5 + (userPoints * 0.05)).toFixed(1);
+    const userAccuracy = userPoints > 0 ? Math.min(99, +(96 + userPoints * 0.02).toFixed(1)) : 96;
+
+    const profiles = [
+      {
+        name: "Smith",
+        isYou: true,
+        avatar: "👨‍🎓",
+        track: "Grade 11 • Honors STEM",
+        xp: userPoints > 0 ? userPoints : 920,
+        hours: `${userHours}h`,
+        accuracy: `${userAccuracy}%`,
+        subject: "Mathematics",
+        streak: userStreak > 0 ? userStreak : 5,
+        status: "online"
+      },
+      {
+        name: "Elena Rostova",
+        isYou: false,
+        avatar: "👩‍🎓",
+        track: "Grade 11 • Applied Science",
+        xp: 840,
+        hours: "22.4h",
+        accuracy: "95%",
+        subject: "Science",
+        streak: 7,
+        status: "online"
+      },
+      {
+        name: "Marcus Chen",
+        isYou: false,
+        avatar: "👨‍💻",
+        track: "Grade 12 • Computer Science",
+        xp: 790,
+        hours: "21.0h",
+        accuracy: "94%",
+        subject: "Computing",
+        streak: 4,
+        status: "online"
+      },
+      {
+        name: "Sophia Alvarez",
+        isYou: false,
+        avatar: "🔬",
+        track: "Grade 11 • Pre-Med Track",
+        xp: 750,
+        hours: "19.8h",
+        accuracy: "93%",
+        subject: "Biology",
+        streak: 6,
+        status: "away"
+      },
+      {
+        name: "Courtney Henry",
+        isYou: false,
+        avatar: "👩‍🎨",
+        track: "Grade 11 • Honors STEM",
+        xp: 710,
+        hours: "18.5h",
+        accuracy: "95.5%",
+        subject: "Mathematics",
+        streak: 3,
+        status: "online"
+      },
+      {
+        name: "Floyd Miles",
+        isYou: false,
+        avatar: "📚",
+        track: "Grade 12 • Natural Sciences",
+        xp: 670,
+        hours: "17.2h",
+        accuracy: "92%",
+        subject: "Science",
+        streak: 2,
+        status: "away"
+      }
+    ];
+
+    const filtered = subjectFilter === "all"
+      ? profiles
+      : profiles.filter(p => p.subject === subjectFilter);
+
+    grid.innerHTML = "";
+    filtered.forEach(student => {
+      const card = document.createElement("div");
+      card.className = `student-profile-card ${student.isYou ? "is-current-student" : ""}`;
+      card.innerHTML = `
+        <div class="sp-card-top">
+          <div class="sp-avatar-wrap">
+            <span>${student.avatar}</span>
+            <span class="sp-status-dot ${student.status === "away" ? "away" : ""}" title="${student.status === "online" ? "Active now" : "Recently active"}"></span>
+          </div>
+          <div class="sp-identity">
+            <div class="sp-name-row">
+              <span class="sp-name">${student.name}</span>
+              ${student.isYou ? '<span class="sp-you-tag">You</span>' : ""}
+            </div>
+            <div class="sp-track">${student.track}</div>
+          </div>
+        </div>
+        <div class="sp-stats-row">
+          <div class="sp-stat-cell">
+            <span class="sp-stat-val">${student.xp}</span>
+            <span class="sp-stat-lbl">XP</span>
+          </div>
+          <div class="sp-stat-cell">
+            <span class="sp-stat-val">${student.hours}</span>
+            <span class="sp-stat-lbl">Study Time</span>
+          </div>
+          <div class="sp-stat-cell">
+            <span class="sp-stat-val">${student.accuracy}</span>
+            <span class="sp-stat-lbl">Accuracy</span>
+          </div>
+        </div>
+        <div class="sp-card-footer">
+          <span class="sp-subject-pill">${student.subject}</span>
+          <span class="sp-streak-text">🔥 ${student.streak}d streak</span>
+        </div>
+      `;
+      card.addEventListener("click", () => {
+        showToast(`${student.name} • ${student.subject} (${student.hours} study time, ${student.accuracy} accuracy)`, student.avatar);
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  function updateInsightsUI() {
+    updateInsightsClock();
+    if (!insightsClockInterval) {
+      insightsClockInterval = setInterval(updateInsightsClock, 1000);
     }
     if (Gamification.state.totalPoints > 0 && dom.insightsMasteryHours) {
       const hours = (24.50 + (Gamification.state.totalPoints * 0.05)).toFixed(2);
       dom.insightsMasteryHours.textContent = hours;
     }
+    const studyTodayEl = document.getElementById("insights-study-today");
+    if (studyTodayEl) {
+      const mins = 45 + (Gamification.state.todayLessonsCompleted * 15);
+      studyTodayEl.textContent = `${mins}m`;
+    }
+    const filterEl = document.getElementById("insights-profiles-filter");
+    renderInsightsStudentProfiles(filterEl ? filterEl.value : "all");
   }
 
   function showConfirmModal(title, body, onConfirm) {
@@ -1415,8 +1571,24 @@
           if (btn.id === "rail-btn-practice") return;
           dom.railIconBtns.forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
-          showToast(`Dock Filter: ${btn.getAttribute("title") || "Selected"}`, "📌");
+          if (btn.id === "rail-btn-time") {
+            const timeSec = document.getElementById("insights-time-section");
+            if (timeSec) timeSec.scrollIntoView({ behavior: "smooth", block: "center" });
+          } else if (btn.id === "rail-btn-profiles") {
+            const profSec = document.getElementById("insights-student-profiles-section");
+            if (profSec) profSec.scrollIntoView({ behavior: "smooth", block: "start" });
+          } else if (btn.id === "rail-btn-overview") {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+          showToast(`Viewing: ${btn.getAttribute("title") || "Selected"}`, "📌");
         });
+      });
+    }
+
+    const profilesFilter = document.getElementById("insights-profiles-filter");
+    if (profilesFilter) {
+      profilesFilter.addEventListener("change", (e) => {
+        renderInsightsStudentProfiles(e.target.value);
       });
     }
 

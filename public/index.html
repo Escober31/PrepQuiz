@@ -810,7 +810,7 @@
 
         <!-- Left Vertical Navigation Rail -->
         <aside class="insights-nav-rail" aria-label="Insights Navigation Dock">
-          <button type="button" class="rail-icon-btn active" title="Insights Overview" aria-label="Insights Overview">
+          <button type="button" class="rail-icon-btn active" id="rail-btn-overview" title="Insights Overview" aria-label="Insights Overview">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="3" width="7" height="7"></rect>
@@ -827,14 +827,14 @@
               <polyline points="22 4 12 14.01 9 11.01"></polyline>
             </svg>
           </button>
-          <button type="button" class="rail-icon-btn" title="Activity History" aria-label="Activity History">
+          <button type="button" class="rail-icon-btn" id="rail-btn-time" title="Study Time & Activity" aria-label="Study Time & Activity">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"></circle>
               <polyline points="12 6 12 12 16 14"></polyline>
             </svg>
           </button>
-          <button type="button" class="rail-icon-btn" title="Student Profile" aria-label="Student Profile">
+          <button type="button" class="rail-icon-btn" id="rail-btn-profiles" title="Student Profiles" aria-label="Student Profiles">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
               <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
@@ -852,9 +852,13 @@
               <p class="insights-subtitle">Adaptive Gamified Education</p>
             </div>
             <div class="insights-header-actions">
-              <div class="insights-date-pill">
+              <div class="insights-date-pill" title="Current Date">
                 <span>📅</span>
                 <span id="insights-date-display">Sat, 27 Jan</span>
+              </div>
+              <div class="insights-time-pill" title="Live Local Time">
+                <span>🕒</span>
+                <span id="insights-time-display">--:--:--</span>
               </div>
               <button class="insights-search-btn" type="button" title="Search insights" aria-label="Search insights">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
@@ -873,6 +877,9 @@
             <button type="button" class="insights-tab-btn" data-tab="progress">Progress</button>
             <button type="button" class="insights-tab-btn" data-tab="report">Report</button>
           </div>
+
+          <!-- TAB PANEL 1: OVERVIEW -->
+          <div id="insights-panel-overview" class="insights-tab-panel active">
 
           <!-- Middle Row: 3 Cards Grid Matching Screenshot -->
           <div class="insights-grid-3">
@@ -1028,9 +1035,16 @@
 
           </div>
 
-          <!-- Bottom Card: Course Engagement Analysis -->
-          <div class="insight-box-bottom">
-            <div class="box-header-title" style="margin-bottom: 14px;">Course Engagement Analysis</div>
+          <!-- Bottom Card: Course Engagement & Study Time Analysis -->
+          <div class="insight-box-bottom" id="insights-time-section">
+            <div class="insight-bottom-header">
+              <div class="box-header-title" style="margin-bottom: 0;">Course Engagement &amp; Study Time</div>
+              <div class="study-time-badges">
+                <span class="study-time-chip">Today: <strong id="insights-study-today">45m</strong></span>
+                <span class="study-time-chip">This Week: <strong id="insights-study-week">6h 20m</strong></span>
+                <span class="study-time-chip">Avg / Quiz: <strong>4m 12s</strong></span>
+              </div>
+            </div>
 
             <!-- Dynamic Constellation of Pastel Lavender Bubbles -->
             <div class="bubbles-chart-row" aria-label="Course Engagement Density Bubbles">
@@ -1046,6 +1060,143 @@
               <div class="bubble-node" style="--size: 36px; --opacity: 0.85;" title="Science: 70 mins"></div>
             </div>
           </div>
+
+          <!-- Student Profiles Section -->
+          <div class="insight-box-profiles" id="insights-student-profiles-section">
+            <div class="insight-profiles-header">
+              <div>
+                <div class="box-header-title" style="margin-bottom: 2px;">Student Profiles</div>
+                <p class="profiles-subtext">Active learners, study hours, and subject strengths</p>
+              </div>
+              <div class="profiles-filter-wrap">
+                <select id="insights-profiles-filter" class="trio-filter-select" aria-label="Filter Student Profiles">
+                  <option value="all">All Scholars</option>
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="Science">Science</option>
+                  <option value="Computing">Computing</option>
+                  <option value="Biology">Biology</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="student-profiles-grid" id="insights-student-profiles-grid">
+              <!-- Dynamically populated student profile cards -->
+            </div>
+          </div>
+
+          </div> <!-- End #insights-panel-overview -->
+
+          <!-- TAB PANEL 2: STUDENT ACTIVITY -->
+          <div id="insights-panel-activity" class="insights-tab-panel">
+            <div class="insights-subtab-stack">
+              <!-- Activity Top Summary Cards -->
+              <div class="insights-sub-metrics-3">
+                <div class="insight-sub-metric-card">
+                  <div class="sub-metric-label">Quizzes Taken Today</div>
+                  <div class="sub-metric-val" id="activity-quizzes-today">4</div>
+                  <div class="sub-metric-sub">+2 compared to yesterday</div>
+                </div>
+                <div class="insight-sub-metric-card">
+                  <div class="sub-metric-label">Active Study Sessions</div>
+                  <div class="sub-metric-val">12</div>
+                  <div class="sub-metric-sub">Across 6 active scholars</div>
+                </div>
+                <div class="insight-sub-metric-card">
+                  <div class="sub-metric-label">Peak Focus Window</div>
+                  <div class="sub-metric-val">4:00 PM – 6:30 PM</div>
+                  <div class="sub-metric-sub">Highest accuracy window</div>
+                </div>
+              </div>
+
+              <!-- Student Activity Feed Card -->
+              <div class="insight-section-card">
+                <div class="insight-section-header">
+                  <div>
+                    <div class="box-header-title" style="margin-bottom: 4px;">Student Activity Log</div>
+                    <p class="profiles-subtext">Real-time quiz submissions, badge unlocks, and study milestones</p>
+                  </div>
+                  <span class="period-status-chip">Live Feed</span>
+                </div>
+
+                <div class="student-activity-feed" id="insights-activity-feed-list">
+                  <!-- Dynamically populated student activity rows -->
+                </div>
+              </div>
+            </div>
+          </div> <!-- End #insights-panel-activity -->
+
+          <!-- TAB PANEL 3: STUDENT PROGRESS -->
+          <div id="insights-panel-progress" class="insights-tab-panel">
+            <div class="insights-subtab-stack">
+              <!-- Subject Mastery Progress Card -->
+              <div class="insight-section-card">
+                <div class="insight-section-header">
+                  <div>
+                    <div class="box-header-title" style="margin-bottom: 4px;">Curriculum Progress Breakdown</div>
+                    <p class="profiles-subtext">Lesson completion and mastery rate across all subjects</p>
+                  </div>
+                  <span class="badge-count-pill" id="progress-overall-badge">Overall: 78%</span>
+                </div>
+
+                <div class="progress-subjects-list" id="insights-progress-subjects-list">
+                  <!-- Dynamically populated subject progress bars -->
+                </div>
+              </div>
+
+              <!-- Student Progress Comparison Card -->
+              <div class="insight-section-card">
+                <div class="insight-section-header">
+                  <div>
+                    <div class="box-header-title" style="margin-bottom: 4px;">Student Progress Tracker</div>
+                    <p class="profiles-subtext">Individual scholar completion milestones and weekly growth</p>
+                  </div>
+                </div>
+
+                <div class="student-progress-list" id="insights-student-progress-list">
+                  <!-- Dynamically populated student progress rows -->
+                </div>
+              </div>
+            </div>
+          </div> <!-- End #insights-panel-progress -->
+
+          <!-- TAB PANEL 4: STUDENT REPORT -->
+          <div id="insights-panel-report" class="insights-tab-panel">
+            <div class="insights-subtab-stack">
+              <!-- Report Executive Summary -->
+              <div class="insights-sub-metrics-3">
+                <div class="insight-sub-metric-card">
+                  <div class="sub-metric-label">Overall Grade</div>
+                  <div class="sub-metric-val" id="report-overall-grade">A (96%)</div>
+                  <div class="sub-metric-sub">Top 5% of cohort</div>
+                </div>
+                <div class="insight-sub-metric-card">
+                  <div class="sub-metric-label">Total Study Time</div>
+                  <div class="sub-metric-val" id="report-study-hours">24.5 hrs</div>
+                  <div class="sub-metric-sub">Consistent weekly pace</div>
+                </div>
+                <div class="insight-sub-metric-card">
+                  <div class="sub-metric-label">Top Strength</div>
+                  <div class="sub-metric-val">Mathematics</div>
+                  <div class="sub-metric-sub">98% average quiz score</div>
+                </div>
+              </div>
+
+              <!-- Detailed Subject Report Card -->
+              <div class="insight-section-card">
+                <div class="insight-section-header">
+                  <div>
+                    <div class="box-header-title" style="margin-bottom: 4px;">Student Performance Report</div>
+                    <p class="profiles-subtext">Detailed assessment summary by subject and student standing</p>
+                  </div>
+                  <button type="button" class="btn-pill-small" id="btn-export-report">🖨️ Print Report</button>
+                </div>
+
+                <div class="student-report-list" id="insights-student-report-list">
+                  <!-- Dynamically populated report rows -->
+                </div>
+              </div>
+            </div>
+          </div> <!-- End #insights-panel-report -->
 
         </div>
 
